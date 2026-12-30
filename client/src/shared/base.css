@@ -1,0 +1,57 @@
+@import '@fontsource-variable/instrument-sans';
+
+/* Código de color de realización: verde = en previo, rojo = en el aire. */
+:root {
+  --preview: #0b5d48;
+  --preview-deep: #07402f;
+  --on-air: #d4202f;
+  --paper: #e3efe9;
+  --ink: #06231b;
+  --tally: clamp(8px, 1.2vmin, 14px);
+  font-family: 'Instrument Sans Variable', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--preview);
+  color: var(--paper);
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button {
+  min-height: 48px;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fff;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

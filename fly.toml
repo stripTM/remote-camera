@@ -1,0 +1,17 @@
+# El nombre debe ser único en Fly: cámbialo si está cogido.
+app = "camara-remota-movil"
+primary_region = "cdg"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Se apaga sin tráfico y rearranca con la primera petición.
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+# Las salas viven en memoria: debe haber UNA sola máquina
+# (despliega con `fly deploy --ha=false`).
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

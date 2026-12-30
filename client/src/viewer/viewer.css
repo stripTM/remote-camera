@@ -1,0 +1,129 @@
+.viewer {
+  position: relative;
+  display: grid;
+  min-height: 100dvh;
+  background: var(--preview);
+}
+
+.viewer--on-air {
+  height: 100dvh;
+  background: #000;
+}
+
+/* El marco de «en el aire» va por encima del vídeo, como en un monitor de realización. */
+.viewer--on-air::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--tally) solid var(--on-air);
+  pointer-events: none;
+}
+
+.viewer__video {
+  position: absolute;
+  inset: var(--tally);
+  width: calc(100% - 2 * var(--tally));
+  height: calc(100% - 2 * var(--tally));
+  object-fit: contain;
+}
+
+.viewer__video--mirrored {
+  transform: scaleX(-1);
+}
+
+.viewer__bar {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--tally) var(--tally);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 3rem 1rem 1rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.viewer:hover .viewer__bar,
+.viewer__bar:focus-within {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .viewer__bar {
+    opacity: 1;
+  }
+}
+
+.viewer__live {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.pairing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pairing__qr {
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 6rem);
+  background: var(--paper);
+}
+
+.pairing__qr svg {
+  display: block;
+  width: min(100%, 68vh);
+  height: auto;
+}
+
+.pairing__text {
+  align-self: end;
+  padding: clamp(2rem, 6vw, 6rem);
+}
+
+.pairing__text h1 {
+  max-width: 11ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.2rem, 4.6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.pairing__text p {
+  max-width: 44ch;
+}
+
+.pairing__text .pairing__status {
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+
+.pairing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.pairing__renew {
+  background: var(--preview-deep);
+  color: var(--paper);
+}
+
+.pairing__renew:hover {
+  background: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .pairing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pairing__qr svg {
+    width: min(100%, 45vh);
+  }
+}

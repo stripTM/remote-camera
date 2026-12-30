@@ -1,0 +1,16 @@
+{
+  "name": "remote-camera",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Usa el móvil como cámara y mira la imagen en directo en el ordenador",
+  "type": "module",
+  "packageManager": "pnpm@11.5.3",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @remote-camera/server --filter @remote-camera/client dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
